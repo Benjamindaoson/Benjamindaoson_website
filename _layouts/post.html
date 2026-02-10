@@ -31,8 +31,9 @@
     <meta property="twitter:image" content="{{ page.image | absolute_url }}">
     {% endif %}
 
-    <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark }}" type="image/png" />
-    <link rel="icon" media="(prefers-color-scheme:light)" href="{{ site.favicon }}" type="image/png" />
+    <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark | relative_url }}"
+        type="image/png" />
+    <link rel="icon" media="(prefers-color-scheme:light)" href="{{ site.favicon | relative_url }}" type="image/png" />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,7 +57,7 @@
         window.i18nData = {
             zh: {{ site.data.zh | jsonify }},
         en: { { site.data.en | jsonify } }
-    };
+        };
     </script>
 
     <style>
