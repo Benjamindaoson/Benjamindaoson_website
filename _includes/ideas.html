@@ -1,0 +1,25 @@
+<!-- Idea Lab区域 -->
+<div id="idea-lab" class="content-section">
+    <blockquote>
+        "{{ site.data.ideas.quote.text }}"
+    </blockquote>
+
+    <div class="idea-content">
+        <h3>Current Explorations</h3>
+        <ul>
+            {% for item in site.data.ideas.explorations %}
+            <li><strong>{{ item.title }}</strong>: {{ item.description }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Experimental Concepts</h3>
+        <div class="idea-grid">
+            {% for concept in site.data.ideas.concepts %}
+            <div class="idea-card">
+                <h4>{{ concept.title }}</h4>
+                <p>{{ concept.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>

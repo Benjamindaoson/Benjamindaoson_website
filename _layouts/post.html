@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: 'zh-CN' }}">
+
+<head>
+    <title>{{ page.title }} | {{ site.title }}</title>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ page.excerpt | default: page.description | strip_html | truncate: 160 }}">
+    <meta name="keywords" content="{{ page.tags | join: ', ' }}">
+    <meta name="author" content="{{ page.author | default: site.title }}">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:title" content="{{ page.title }}">
+    <meta property="og:description"
+        content="{{ page.excerpt | default: page.description | strip_html | truncate: 160 }}">
+    {% if page.image %}
+    <meta property="og:image" content="{{ page.image | absolute_url }}">
+    {% endif %}
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="{{ page.url | absolute_url }}">
+    <meta property="twitter:title" content="{{ page.title }}">
+    <meta property="twitter:description"
+        content="{{ page.excerpt | default: page.description | strip_html | truncate: 160 }}">
+    {% if page.image %}
+    <meta property="twitter:image" content="{{ page.image | absolute_url }}">
+    {% endif %}
+
+    <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark }}" type="image/png" />
+    <link rel="icon" media="(prefers-color-scheme:light)" href="{{ site.favicon }}" type="image/png" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+        integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    {% if site.auto_dark_mode %}
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+    {% else %}
+    <link rel="stylesheet" href="{{ '/assets/css/style-no-dark-mode.css' | relative_url }}">
+    {% endif %}
+
+    <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
+
+    <!-- i18n Data -->
+    <script>
+        window.i18nData = {
+            zh: {{ site.data.zh | jsonify }},
+        en: { { site.data.en | jsonify } }
+    };
+    </script>
+
+    <style>
+        /* Blog Post Specific Styles */
+        .post-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .post-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .post-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .post-meta {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .post-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .post-tags {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .post-tag {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .post-tag:hover {
+            transform: scale(1.05);
+        }
+
+        .post-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+        }
+
+        .post-content h2 {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .post-content h3 {
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .post-content p {
+            margin-bottom: 20px;
+        }
+
+        .post-content img {
+            max-width: 100%;
+            border-radius: 12px;
+            margin: 30px 0;
+            box-shadow: var(--shadow-md);
+        }
+
+        .post-content code {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .post-content pre {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .post-content pre code {
+            background: none;
+            padding: 0;
+        }
+
+        .post-footer {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .post-share {
+            text-align: center;
+        }
+
+        .post-share h3 {
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: transform 0.2s ease;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .share-btn.twitter {
+            background: #1DA1F2;
+        }
+
+        .share-btn.linkedin {
+            background: #0A66C2;
+        }
+
+        .share-btn.wechat {
+            background: #07C160;
+        }
+
+        .back-to-blog {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 40px;
+            padding: 12px 24px;
+            background: var(--glass-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-blog:hover {
+            background: var(--primary-gradient);
+            color: white;
+            transform: translateX(-5px);
+        }
+    </style>
+</head>
+
+<body>
+    {% include nav.html %}
+
+    <div class="post-container">
+        <article class="post">
+            <header class="post-header">
+                <h1 class="post-title">{{ page.title }}</h1>
+
+                <div class="post-meta">
+                    <span class="post-meta-item">
+                        <i class="far fa-calendar"></i>
+                        {{ page.date | date: "%Y-%m-%d" }}
+                    </span>
+
+                    {% if page.author %}
+                    <span class="post-meta-item">
+                        <i class="far fa-user"></i>
+                        {{ page.author }}
+                    </span>
+                    {% endif %}
+
+                    <span class="post-meta-item">
+                        <i class="far fa-clock"></i>
+                        {% assign words = content | number_of_words %}
+                        {% if page.lang == 'en' %}
+                        {% assign reading_time = words | divided_by: 200 %}
+                        {% else %}
+                        {% assign reading_time = words | divided_by: 300 %}
+                        {% endif %}
+                        {{ reading_time | at_least: 1 }} min read
+                    </span>
+                </div>
+
+                {% if page.tags %}
+                <div class="post-tags">
+                    {% for tag in page.tags %}
+                    <a href="/blog/tag/{{ tag | slugify }}" class="post-tag">{{ tag }}</a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </header>
+
+            <div class="post-content">
+                {{ content }}
+            </div>
+
+            <footer class="post-footer">
+                <div class="post-share">
+                    <h3 data-i18n="blog.share">分享这篇文章</h3>
+                    <div class="share-buttons">
+                        <a href="https://twitter.com/intent/tweet?text={{ page.title | uri_escape }}&url={{ page.url | absolute_url | uri_escape }}"
+                            class="share-btn twitter" target="_blank" rel="noopener">
+                            <i class="fab fa-twitter"></i> Twitter
+                        </a>
+                        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | uri_escape }}"
+                            class="share-btn linkedin" target="_blank" rel="noopener">
+                            <i class="fab fa-linkedin"></i> LinkedIn
+                        </a>
+                        <a href="#" class="share-btn wechat" onclick="alert('请使用微信扫一扫分享'); return false;">
+                            <i class="fab fa-weixin"></i> WeChat
+                        </a>
+                    </div>
+                </div>
+
+                <a href="/blog" class="back-to-blog">
+                    <i class="fas fa-arrow-left"></i>
+                    <span data-i18n="blog.back">返回博客列表</span>
+                </a>
+            </footer>
+        </article>
+    </div>
+
+    <script src="{{ '/assets/js/i18n.js' | relative_url }}"></script>
+</body>
+
+</html>

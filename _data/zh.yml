@@ -1,0 +1,44 @@
+# 中文翻译文件
+nav:
+  about: 关于我
+  projects: 项目
+  blog: 博客
+  working_papers: 工作论文
+  idea_lab: 想法实验室
+  content: 内容
+  social: 社交媒体
+
+sections:
+  about_title: 关于我
+  projects_title: 项目展示
+  papers_title: 工作论文
+  ideas_title: 想法实验室
+  content_title: 内容分享
+  social_title: 关注我
+
+buttons:
+  view_details: 查看详情
+  read_paper: 阅读论文
+  read_abstract: 阅读摘要
+  view_presentation: 查看演讲
+  read_article: 阅读文章
+  view_workshop: 查看工作坊
+  listen_now: 立即收听
+
+footer:
+  wechat: 微信
+  web3: Web3
+  powered_by: 由 Jekyll 和
+  theme: 主题驱动
+
+profile:
+  position: AI 研究员
+  affiliation: 南洋理工大学
+
+blog:
+  title: 博客
+  description: 技术分享与思考
+  share: 分享这篇文章
+  back: 返回博客列表
+  no_posts: 暂无博客文章
+  no_posts_desc: 敬请期待精彩内容!

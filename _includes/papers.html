@@ -1,0 +1,19 @@
+<!-- 工作论文区域 -->
+<div id="working-papers" class="content-section">
+    <div class="card-grid">
+        {% for paper in site.data.papers %}
+        <div class="paper-card">
+            <div class="card-header">
+                <h3>{{ paper.title }}</h3>
+            </div>
+            <div class="card-body">
+                <p>{{ paper.description }}</p>
+                <p><em>Status: {{ paper.status }}</em></p>
+            </div>
+            <div class="card-footer">
+                <a href="{{ paper.link }}" class="btn">{{ paper.button_text }}</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>

@@ -1,0 +1,84 @@
+--- ---
+
+/* Chinese-specific styles */
+body[lang="zh-CN"],
+html[lang="zh-CN"] {
+    font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+/* Adjust line height for Chinese text */
+.content-section p,
+.content-section li {
+    line-height: 1.8;
+}
+
+/* Chinese typography improvements */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* Optimize Chinese text rendering */
+body {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Language switcher styles */
+.lang-switcher {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.lang-btn {
+    padding: 8px 16px;
+    border: 1px solid var(--border-color);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.lang-btn:hover {
+    background: rgba(102, 126, 234, 0.1);
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.lang-btn.active {
+    background: var(--primary-gradient);
+    color: white;
+    border-color: transparent;
+    box-shadow: var(--shadow-sm);
+    cursor: default;
+}
+
+.lang-btn i {
+    font-size: 0.85em;
+}
+
+/* Mobile responsive for language switcher */
+@media (max-width: 768px) {
+    .lang-switcher {
+        margin-top: 10px;
+    }
+
+    .lang-btn {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+    }
+}

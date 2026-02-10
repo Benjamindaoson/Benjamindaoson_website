@@ -1,0 +1,27 @@
+<!-- 项目内容区域 -->
+<div id="projects" class="content-section">
+    <div class="card-grid">
+        {% for project in site.data.projects %}
+        <div class="project-card">
+            <div class="card-header">
+                <h3>{{ project.title }}</h3>
+            </div>
+            <div class="card-body">
+                <p>{{ project.description }}</p>
+                {% if project.tags %}
+                <div class="project-tags" style="margin-top: 10px;">
+                    {% for tag in project.tags %}
+                    <span
+                        style="display: inline-block; background: rgba(0,0,0,0.05); padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; margin-right: 5px; color: #666;">{{
+                        tag }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            <div class="card-footer">
+                <a href="{{ project.link }}" class="btn">View Details</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>

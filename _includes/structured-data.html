@@ -1,0 +1,78 @@
+<!-- Structured Data for Person and Website -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "{{ site.url }}/#person",
+      "name": "{{ site.title }}",
+      "url": "{{ site.url }}",
+      "image": {
+        "@type": "ImageObject",
+        "url": "{{ site.avatar | absolute_url }}",
+        "width": 280,
+        "height": 280
+      },
+      "sameAs": [
+        "{{ site.links.github }}",
+        "{{ site.links.linkedin }}"
+      ],
+      "jobTitle": "{{ site.position }}",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "{{ site.affiliation }}",
+        "url": "https://www.ntu.edu.sg"
+      },
+      "alumniOf": {
+        "@type": "Organization",
+        "name": "{{ site.affiliation }}"
+      },
+      "knowsAbout": [
+        "Large Language Models",
+        "Multi-Agent Systems",
+        "AI Reliability",
+        "Hallucination Mitigation",
+        "Machine Learning",
+        "Artificial Intelligence",
+        "Natural Language Processing"
+      ],
+      "description": "{{ site.description }}",
+      "email": "{{ site.email | strip_html }}"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.url }}/#website",
+      "url": "{{ site.url }}",
+      "name": "{{ site.title }}",
+      "description": "{{ site.description }}",
+      "publisher": {
+        "@id": "{{ site.url }}/#person"
+      },
+      "inLanguage": ["zh-CN", "en-US"],
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "{{ site.url }}/search?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "{{ page.url | absolute_url }}#webpage",
+      "url": "{{ page.url | absolute_url }}",
+      "name": "{{ page.title | default: site.title }}",
+      "isPartOf": {
+        "@id": "{{ site.url }}/#website"
+      },
+      "about": {
+        "@id": "{{ site.url }}/#person"
+      },
+      "description": "{{ page.excerpt | default: site.description | strip_html | truncate: 160 }}",
+      "inLanguage": "{{ page.lang | default: 'zh-CN' }}"
+    }
+  ]
+}
+</script>

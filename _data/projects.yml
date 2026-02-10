@@ -1,0 +1,29 @@
+- title: Hallucination-Resistant Architecture
+  description: "Developing a three-tiered framework to mitigate hallucinations in large language models: SFPL - Structured Feedback Planning Layer, REFLEXION - Recursive self-feedback, CAT - Citation-Aware Transformer"
+  link: "#"
+  tags: [LLM, Reliability, Architecture]
+
+- title: AI Reasoning Framework
+  description: "A cognitive architecture that enables AI systems to reason, adapt, and connect ideas across complex contexts."
+  link: "#"
+  tags: [Cognitive AI, General Intelligence]
+
+- title: Financial AI Advisor
+  description: "An AI system designed for high-stakes financial decision making with built-in hallucination detection."
+  link: "#"
+  tags: [FinTech, Risk Management]
+
+- title: Legal AI Assistant
+  description: "AI-powered legal research assistant with citation verification and error correction capabilities."
+  link: "#"
+  tags: [LegalTech, NLP]
+
+- title: Medical Diagnosis AI
+  description: "Reliable AI system for medical diagnosis with explainable reasoning and source verification."
+  link: "#"
+  tags: [HealthTech, Explainable AI]
+
+- title: Educational AI Tutor
+  description: "Adaptive learning system that provides accurate, verifiable explanations across STEM subjects."
+  link: "#"
+  tags: [EdTech, Personalized Learning]

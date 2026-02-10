@@ -1,0 +1,31 @@
+{
+    "name": "Benjamin L. Rockefeller",
+    "short_name": "B. Rockefeller",
+    "description": "Personal website of Benjamin L. Rockefeller - AI Researcher specializing in LLMs and Multi-Agent Systems",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#667eea",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "/assets/img/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/assets/img/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "categories": [
+        "education",
+        "technology"
+    ],
+    "lang": "en-US",
+    "dir": "ltr"
+}

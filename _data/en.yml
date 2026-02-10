@@ -1,0 +1,44 @@
+# English translation file
+nav:
+  about: About
+  projects: Projects
+  blog: Blog
+  working_papers: Working Papers
+  idea_lab: Idea Lab
+  content: Content
+  social: Social Media
+
+sections:
+  about_title: About Me
+  projects_title: Projects
+  papers_title: Working Papers
+  ideas_title: Idea Lab
+  content_title: Content
+  social_title: Follow Me
+
+buttons:
+  view_details: View Details
+  read_paper: Read Paper
+  read_abstract: Read Abstract
+  view_presentation: View Presentation
+  read_article: Read Article
+  view_workshop: View Workshop
+  listen_now: Listen Now
+
+footer:
+  wechat: WeChat
+  web3: Web3
+  powered_by: Powered by Jekyll and
+  theme: theme
+
+profile:
+  position: AI Researcher
+  affiliation: Nanyang Technological University
+
+blog:
+  title: Blog
+  description: Tech Insights & Thoughts
+  share: Share this post
+  back: Back to Blog
+  no_posts: No posts yet
+  no_posts_desc: Stay tuned for exciting content!

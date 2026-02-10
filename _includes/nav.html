@@ -1,0 +1,47 @@
+<nav class="main-nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+        <div class="nav-links" role="menubar">
+            <div class="nav-item active" role="none">
+                <a href="/" class="nav-link" data-target="about" data-i18n="nav.about" role="menuitem"
+                    aria-current="page">
+                    <i class="fas fa-user"></i>关于我
+                </a>
+            </div>
+            <div class="nav-item" role="none">
+                <a href="/#projects" class="nav-link" data-target="projects" data-i18n="nav.projects" role="menuitem">
+                    <i class="fas fa-project-diagram"></i>项目
+                </a>
+            </div>
+            <div class="nav-item" role="none">
+                <a href="/blog" class="nav-link" data-i18n="nav.blog" role="menuitem">
+                    <i class="fas fa-blog"></i>博客
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="/#working-papers" class="nav-link" data-target="working-papers" data-i18n="nav.working_papers">
+                    <i class="fas fa-file-alt"></i>工作论文
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="/#idea-lab" class="nav-link" data-target="idea-lab" data-i18n="nav.idea_lab">
+                    <i class="fas fa-lightbulb"></i>想法实验室
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="/#social" class="nav-link" data-target="social" data-i18n="nav.social">
+                    <i class="fas fa-share-alt"></i>社交媒体
+                </a>
+            </div>
+        </div>
+
+        <!-- Language Switcher -->
+        <div class="lang-switcher" role="group" aria-label="Language selector">
+            <span class="lang-btn active" aria-label="Current language: English" aria-current="true">
+                <i class="fas fa-globe"></i> English
+            </span>
+            <a href="/zh{{ page.url }}" class="lang-btn">
+                <i class="fas fa-globe"></i> 中文
+            </a>
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,20 @@
+quote:
+  text: "In my darkest hour, AI lit the way—showing me how once-impossible ideas could take shape, and revealing its greatest power: helping us make better decisions amid complexity and uncertainty."
+
+explorations:
+  - title: Cognitive Architectures
+    description: Developing AI that can "think" rather than just generate
+  - title: Uncertainty Quantification
+    description: Methods for AI to express confidence in its outputs
+  - title: Cross-Domain Reasoning
+    description: Enabling AI to connect concepts across disparate fields
+  - title: Ethical AI Frameworks
+    description: Building accountability into AI systems
+
+concepts:
+  - title: Neural-Symbolic Integration
+    description: Combining neural networks with symbolic reasoning for more reliable AI
+  - title: AI Self-Auditing
+    description: Systems that can evaluate and explain their own decision processes
+  - title: Causal Reasoning Modules
+    description: Enhancing LLMs with explicit causal inference capabilities

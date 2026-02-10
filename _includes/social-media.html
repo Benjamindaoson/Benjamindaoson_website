@@ -1,0 +1,42 @@
+<!-- 社交媒体区域 -->
+<div id="social" class="content-section">
+    <h2 data-i18n="sections.social_title">关注我</h2>
+
+    <div class="social-grid">
+        {% for platform in site.data.social.platforms %}
+        <a href="{{ platform.link }}" class="social-card" target="_blank" rel="noopener noreferrer"
+            style="--card-color: {{ platform.color }}">
+            <i class="{{ platform.icon }}"></i>
+            <h4 data-i18n-zh="{{ platform.name_zh }}" data-i18n-en="{{ platform.name }}">{{ platform.name_zh }}</h4>
+            <p data-i18n-zh="{{ platform.description }}" data-i18n-en="{{ platform.description_en }}">{{
+                platform.description }}</p>
+        </a>
+        {% endfor %}
+    </div>
+
+    <div style="margin-top: 40px; text-align: center; color: var(--text-secondary);">
+        <p data-i18n="social.connect_message">
+            欢迎在各个平台关注我,获取最新的技术分享和项目动态!
+        </p>
+    </div>
+</div>
+
+<style>
+    /* 社交媒体卡片特殊样式 */
+    .social-card {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .social-card[style*="--card-color"] i {
+        color: var(--card-color);
+    }
+
+    .social-card[style*="--card-color"]:hover {
+        border-color: var(--card-color);
+    }
+
+    .social-card[style*="--card-color"]::before {
+        background: var(--card-color);
+    }
+</style>

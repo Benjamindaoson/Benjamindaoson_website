@@ -1,0 +1,34 @@
+# Blog Configuration
+
+# Pagination
+paginate: 6
+paginate_path: "/blog/page:num/"
+
+# Blog settings
+blog:
+  title: "博客"
+  title_en: "Blog"
+  description: "技术分享与思考"
+  description_en: "Tech Insights & Thoughts"
+
+# External RSS Feeds (for aggregation)
+external_feeds:
+  - name: "知乎专栏"
+    name_en: "Zhihu Column"
+    url: "#zhihu-rss"
+    platform: "zhihu"
+    
+  - name: "微信公众号"
+    name_en: "WeChat Official Account"
+    url: "#wechat-rss"
+    platform: "wechat"
+    
+  - name: "Medium"
+    name_en: "Medium"
+    url: "#medium-rss"
+    platform: "medium"
+
+# Reading time calculation (words per minute)
+reading_speed:
+  zh: 300  # Chinese characters per minute
+  en: 200  # English words per minute

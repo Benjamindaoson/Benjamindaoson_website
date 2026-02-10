@@ -1,0 +1,28 @@
+{
+    "name": "benjaminrockefeller-website",
+    "version": "2.0.0",
+    "description": "Personal website of Benjamin L. Rockefeller - AI Researcher",
+    "scripts": {
+        "serve": "bundle exec jekyll serve --livereload",
+        "build": "JEKYLL_ENV=production bundle exec jekyll build",
+        "test": "echo \"No tests yet\" && exit 0",
+        "lint": "echo \"Linting...\" && exit 0",
+        "lighthouse": "lhci autorun --config=lighthouserc.json"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/BenjaminRockefeller/benjaminrockefeller.github.io"
+    },
+    "keywords": [
+        "AI",
+        "LLM",
+        "Machine Learning",
+        "Research",
+        "Personal Website"
+    ],
+    "author": "Benjamin L. Rockefeller",
+    "license": "MIT",
+    "devDependencies": {
+        "@lhci/cli": "^0.12.0"
+    }
+}

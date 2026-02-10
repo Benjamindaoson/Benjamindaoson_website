@@ -1,0 +1,48 @@
+platforms:
+  - name: WeChat
+    name_zh: 微信公众号
+    icon: fab fa-weixin
+    link: "#wechat"
+    description: AI技术分享与深度思考
+    description_en: AI Technology Insights
+    color: "#07C160"
+  
+  - name: GitHub
+    name_zh: GitHub
+    icon: fab fa-github
+    link: https://github.com/BenjaminRockefeller
+    description: 开源项目与代码仓库
+    description_en: Open Source Projects
+    color: "#181717"
+  
+  - name: LinkedIn
+    name_zh: LinkedIn
+    icon: fab fa-linkedin
+    link: https://linkedin.com/in/benjamin-rockefeller
+    description: 职业网络与行业动态
+    description_en: Professional Network
+    color: "#0A66C2"
+  
+  - name: Zhihu
+    name_zh: 知乎
+    icon: fab fa-zhihu
+    link: "#zhihu"
+    description: 深度技术文章与问答
+    description_en: In-depth Technical Articles
+    color: "#0084FF"
+  
+  - name: Bilibili
+    name_zh: B站
+    icon: fab fa-bilibili
+    link: "#bilibili"
+    description: 技术视频与教程
+    description_en: Tech Videos & Tutorials
+    color: "#00A1D6"
+  
+  - name: Twitter/X
+    name_zh: Twitter/X
+    icon: fab fa-x-twitter
+    link: "#twitter"
+    description: 技术动态与思考
+    description_en: Tech Updates & Thoughts
+    color: "#000000"

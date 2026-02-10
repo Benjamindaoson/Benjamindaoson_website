@@ -1,0 +1,77 @@
+# _config.yml
+
+# ===== 核心信息 =====
+title: "Benjamin L. Rockefeller"
+position: "AI Researcher"
+affiliation: "Nanyang Technological University"
+email: '<a href="mailto:jianming001@e.ntu.edu.sg">jianming001@e.ntu.edu.sg</a>'
+baseurl: ""
+url: "https://benjaminrockefeller.github.io"
+description: "Personal website of Benjamin Daoson. AI Researcher at NTU, specializing in Hallucination-Resistant Architecture for LLMs."
+keywords: "AI, LLM, NTU, Guangzhou, Artificial Intelligence, Ed.D., Benjamin Daoson"
+
+# ===== 语言设置 =====
+default_lang: en
+languages: ["en", "zh"]
+lang: en
+
+# ===== 显示控制 =====
+strict_single_line: true  # 强制所有关键信息单行显示
+font: "Sans Serif"
+auto_dark_mode: true
+
+# ===== 资源路径 =====
+avatar: "assets/img/ben.jpg"
+favicon: "assets/img/favicon.png"
+favicon_dark: "assets/img/favicon-dark.png"
+
+# ===== 社交链接 =====
+links:
+  cv: "assets/files/CV.pdf"
+  github: "https://github.com/BenjaminRockefeller"
+  linkedin: "https://linkedin.com/in/benjamin-rockefeller"
+
+# ===== 构建设置 =====
+# SASS压缩
+sass:
+  style: compressed
+  sourcemap: never
+
+# HTML压缩
+compress_html:
+  clippings: all
+  comments: all
+  endings: all
+  startings: []
+  blanklines: false
+  profile: false
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-feed
+  - jekyll-sitemap
+  
+exclude:
+  - Gemfile
+  - README.md
+
+# ===== 页面导航栏 =====
+header_pages:
+  - index.md
+  - projects.md
+  - working-papers.md
+  - idea-lab.md
+  - content.md
+
+collections:
+  pages:
+    output: true
+    permalink: /:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+

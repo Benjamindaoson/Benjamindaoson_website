@@ -1,0 +1,197 @@
+---
+layout: homepage-zh
+lang: zh-CN
+title: 博客
+permalink: /zh/blog/
+---
+
+<div class="blog-container">
+    <div class="blog-header">
+        <h1 class="blog-title" data-i18n="blog.title">博客</h1>
+        <p class="blog-description" data-i18n="blog.description">技术分享与思考</p>
+    </div>
+
+    {% assign zh_posts = site.posts | where: "lang", "zh" %}
+
+    {% if zh_posts.size > 0 %}
+    <div class="blog-grid">
+        {% for post in zh_posts limit: site.data.blog.paginate %}
+        <article class="blog-card">
+            {% if post.image %}
+            <div class="blog-card-image">
+                <img src="{{ post.image }}" alt="{{ post.title }}" loading="lazy">
+            </div>
+            {% endif %}
+
+            <div class="blog-card-content">
+                <div class="blog-card-meta">
+                    <span class="blog-date">
+                        <i class="far fa-calendar"></i>
+                        {{ post.date | date: "%Y年%m月%d日" }}
+                    </span>
+                    <span class="blog-read-time">
+                        <i class="far fa-clock"></i>
+                        <span data-i18n="blog.read_time">阅读时间</span>:
+                        {{ post.content | number_of_words | divided_by: 300 | plus: 1 }}
+                        <span data-i18n="blog.minutes">分钟</span>
+                    </span>
+                </div>
+
+                <h2 class="blog-card-title">
+                    <a href="{{ post.url }}">{{ post.title }}</a>
+                </h2>
+
+                <p class="blog-card-excerpt">
+                    {{ post.excerpt | strip_html | truncate: 150 }}
+                </p>
+
+                {% if post.tags %}
+                <div class="blog-card-tags">
+                    {% for tag in post.tags limit: 3 %}
+                    <span class="tag">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <a href="{{ post.url }}" class="blog-card-link">
+                    阅读全文 <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+
+    {% else %}
+    <div class="no-posts">
+        <i class="fas fa-inbox fa-3x"></i>
+        <h3 data-i18n="blog.no_posts">暂无博客文章</h3>
+        <p data-i18n="blog.no_posts_desc">敬请期待精彩内容!</p>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    .blog-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    .blog-header {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .blog-title {
+        font-size: 3rem;
+        background: var(--primary-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 16px;
+    }
+
+    .blog-description {
+        font-size: 1.2rem;
+        color: var(--text-secondary);
+    }
+
+    .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 30px;
+    }
+
+    .blog-card {
+        background: var(--bg-card);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition: all 0.3s ease;
+        border: 1px solid var(--border-color);
+    }
+
+    .blog-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .blog-card-image img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .blog-card-content {
+        padding: 24px;
+    }
+
+    .blog-card-meta {
+        display: flex;
+        gap: 16px;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        margin-bottom: 12px;
+    }
+
+    .blog-card-title {
+        font-size: 1.5rem;
+        margin: 12px 0;
+    }
+
+    .blog-card-title a {
+        color: var(--text-primary);
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .blog-card-title a:hover {
+        color: var(--primary-color);
+    }
+
+    .blog-card-excerpt {
+        color: var(--text-secondary);
+        line-height: 1.6;
+        margin-bottom: 16px;
+    }
+
+    .blog-card-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .tag {
+        background: var(--primary-gradient);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 0.8rem;
+    }
+
+    .blog-card-link {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: gap 0.3s ease;
+    }
+
+    .blog-card-link:hover {
+        gap: 12px;
+    }
+
+    .no-posts {
+        text-align: center;
+        padding: 80px 20px;
+        color: var(--text-secondary);
+    }
+
+    .no-posts i {
+        margin-bottom: 24px;
+        opacity: 0.5;
+    }
+</style>

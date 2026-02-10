@@ -1,0 +1,51 @@
+# English data file configuration
+
+# Navigation
+nav:
+  about: About
+  projects: Projects
+  blog: Blog
+  working_papers: Working Papers
+  idea_lab: Idea Lab
+  content: Content
+  social: Social Media
+
+# Section titles
+sections:
+  projects: Projects
+  working_papers: Working Papers
+  idea_lab: Idea Lab
+  social: Social Media
+
+# Buttons and links
+buttons:
+  view_project: View Project
+  read_more: Read More
+  view_demo: View Demo
+  source_code: Source Code
+  live_demo: Live Demo
+
+# Footer
+footer:
+  wechat: WeChat
+  web3: Web3 Address
+  copyright: All rights reserved
+
+# Profile
+profile:
+  position: AI Researcher
+  affiliation: Nanyang Technological University
+
+# Blog
+blog:
+  title: Blog
+  description: Tech Insights & Thoughts
+  share: Share this post
+  back: Back to Blog
+  no_posts: No posts yet
+  no_posts_desc: Stay tuned for exciting content!
+  read_time: Read time
+  minutes: minutes
+  tags: Tags
+  author: Author
+  published: Published on

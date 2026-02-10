@@ -1,0 +1,51 @@
+# 中文数据文件配置
+
+# 导航
+nav:
+  about: 关于我
+  projects: 项目
+  blog: 博客
+  working_papers: 工作论文
+  idea_lab: 想法实验室
+  content: 内容
+  social: 社交媒体
+
+# 章节标题
+sections:
+  projects: 项目
+  working_papers: 工作论文
+  idea_lab: 想法实验室
+  social: 社交媒体
+
+# 按钮和链接
+buttons:
+  view_project: 查看项目
+  read_more: 阅读更多
+  view_demo: 查看演示
+  source_code: 源代码
+  live_demo: 在线演示
+
+# 页脚
+footer:
+  wechat: 微信
+  web3: Web3地址
+  copyright: 版权所有
+
+# 个人信息
+profile:
+  position: AI 研究员
+  affiliation: 南洋理工大学
+
+# 博客
+blog:
+  title: 博客
+  description: 技术分享与思考
+  share: 分享这篇文章
+  back: 返回博客列表
+  no_posts: 暂无博客文章
+  no_posts_desc: 敬请期待精彩内容!
+  read_time: 阅读时间
+  minutes: 分钟
+  tags: 标签
+  author: 作者
+  published: 发布于

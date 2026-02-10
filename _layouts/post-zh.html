@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page.title }} | {{ site.title }}</title>
+
+    <meta name="description" content="{{ page.excerpt | default: page.description | strip_html | truncate: 160 }}">
+    <meta name="author" content="{{ page.author | default: site.title }}">
+    <meta name="keywords" content="{{ page.tags | join: ', ' }}">
+
+    <!-- Language Alternates -->
+    <link rel="alternate" hreflang="zh-CN" href="{{ site.url }}{{ page.url }}" />
+    {% if page.en_url %}
+    <link rel="alternate" hreflang="en" href="{{ site.url }}{{ page.en_url }}" />
+    {% endif %}
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="{{ page.title }}">
+    <meta property="og:description"
+        content="{{ page.excerpt | default: page.description | strip_html | truncate: 160 }}">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    {% if page.image %}
+    <meta property="og:image" content="{{ page.image | absolute_url }}">
+    {% endif %}
+    <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+    <meta property="article:author" content="{{ page.author | default: site.title }}">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ page.title }}">
+    <meta name="twitter:description"
+        content="{{ page.excerpt | default: page.description | strip_html | truncate: 160 }}">
+    {% if page.image %}
+    <meta name="twitter:image" content="{{ page.image | absolute_url }}">
+    {% endif %}
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/zh-custom.scss' | relative_url }}">
+
+    <style>
+        .post-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+
+        .post-header {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .post-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 20px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .post-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .post-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .post-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .post-tag {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+
+        .post-tag:hover {
+            transform: translateY(-2px);
+        }
+
+        .post-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-primary);
+        }
+
+        .post-content h2 {
+            font-size: 1.8rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .post-content h3 {
+            font-size: 1.4rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .post-content p {
+            margin-bottom: 20px;
+        }
+
+        .post-content code {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9em;
+        }
+
+        .post-content pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .post-content pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        .post-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .post-footer {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .post-share {
+            margin-bottom: 30px;
+        }
+
+        .post-share h3 {
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .share-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: transform 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .share-twitter {
+            background: #1DA1F2;
+        }
+
+        .share-linkedin {
+            background: #0077B5;
+        }
+
+        .share-wechat {
+            background: #07C160;
+        }
+
+        .post-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .post-nav-link {
+            flex: 1;
+            padding: 20px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .post-nav-link:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .back-to-blog {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 30px;
+            transition: gap 0.3s ease;
+        }
+
+        .back-to-blog:hover {
+            gap: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="post-container">
+        <a href="/zh/blog" class="back-to-blog">
+            <i class="fas fa-arrow-left"></i> 返回博客
+        </a>
+
+        <article class="post">
+            <header class="post-header">
+                <h1 class="post-title">{{ page.title }}</h1>
+
+                <div class="post-meta">
+                    <span class="post-meta-item">
+                        <i class="far fa-calendar"></i>
+                        {{ page.date | date: "%Y年%m月%d日" }}
+                    </span>
+
+                    <span class="post-meta-item">
+                        <i class="far fa-user"></i>
+                        {{ page.author | default: site.title }}
+                    </span>
+
+                    <span class="post-meta-item">
+                        <i class="far fa-clock"></i>
+                        阅读时间: {{ page.content | number_of_words | divided_by: 300 | plus: 1 }} 分钟
+                    </span>
+                </div>
+
+                {% if page.tags %}
+                <div class="post-tags">
+                    {% for tag in page.tags %}
+                    <a href="/zh/blog/tags/{{ tag | slugify }}" class="post-tag">{{ tag }}</a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </header>
+
+            <div class="post-content">
+                {{ content }}
+            </div>
+
+            <footer class="post-footer">
+                <div class="post-share">
+                    <h3>分享这篇文章</h3>
+                    <div class="share-buttons">
+                        <a href="https://twitter.com/intent/tweet?text={{ page.title | uri_escape }}&url={{ page.url | absolute_url | uri_escape }}"
+                            target="_blank" class="share-btn share-twitter">
+                            <i class="fab fa-twitter"></i> Twitter
+                        </a>
+                        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ page.url | absolute_url | uri_escape }}"
+                            target="_blank" class="share-btn share-linkedin">
+                            <i class="fab fa-linkedin"></i> LinkedIn
+                        </a>
+                        <a href="javascript:void(0)" class="share-btn share-wechat" onclick="alert('请使用微信扫一扫分享')">
+                            <i class="fab fa-weixin"></i> 微信
+                        </a>
+                    </div>
+                </div>
+
+                <div class="post-nav">
+                    {% if page.previous.url and page.previous.lang == 'zh' %}
+                    <a href="{{ page.previous.url }}" class="post-nav-link">
+                        <small>← 上一篇</small><br>
+                        <strong>{{ page.previous.title }}</strong>
+                    </a>
+                    {% endif %}
+
+                    {% if page.next.url and page.next.lang == 'zh' %}
+                    <a href="{{ page.next.url }}" class="post-nav-link" style="text-align: right;">
+                        <small>下一篇 →</small><br>
+                        <strong>{{ page.next.title }}</strong>
+                    </a>
+                    {% endif %}
+                </div>
+            </footer>
+        </article>
+    </div>
+
+    <script src="{{ '/assets/js/error-handler.js' | relative_url }}"></script>
+</body>
+
+</html>

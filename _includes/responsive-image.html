@@ -1,0 +1,45 @@
+<!-- 响应式图片组件 -->
+<!-- 使用方法: {% include responsive-image.html src="/assets/img/photo.jpg" alt="描述" %} -->
+
+{% assign image_path = include.src %}
+{% assign image_alt = include.alt | default: "Image" %}
+{% assign image_class = include.class | default: "" %}
+{% assign loading = include.loading | default: "lazy" %}
+
+<picture class="responsive-image {{ image_class }}">
+    <!-- AVIF格式 (最新,最小) -->
+    <source type="image/avif" srcset="{{ image_path | replace: '.jpg', '.avif' | replace: '.png', '.avif' }}">
+
+    <!-- WebP格式 (广泛支持) -->
+    <source type="image/webp" srcset="{{ image_path | replace: '.jpg', '-320w.webp' | replace: '.png', '-320w.webp' }} 320w,
+            {{ image_path | replace: '.jpg', '-640w.webp' | replace: '.png', '-640w.webp' }} 640w,
+            {{ image_path | replace: '.jpg', '-1024w.webp' | replace: '.png', '-1024w.webp' }} 1024w,
+            {{ image_path | replace: '.jpg', '-1920w.webp' | replace: '.png', '-1920w.webp' }} 1920w"
+        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 640px, 1024px">
+
+    <!-- 原始格式 (降级) -->
+    <img src="{{ image_path }}" alt="{{ image_alt }}" loading="{{ loading }}" decoding="async"
+        class="{{ image_class }}">
+</picture>
+
+<style>
+    .responsive-image {
+        display: block;
+        width: 100%;
+    }
+
+    .responsive-image img {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        transition: opacity 0.3s ease;
+    }
+
+    .responsive-image img[loading="lazy"] {
+        opacity: 0;
+    }
+
+    .responsive-image img.lazy-loaded {
+        opacity: 1;
+    }
+</style>

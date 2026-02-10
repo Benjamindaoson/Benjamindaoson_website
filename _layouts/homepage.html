@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>{{ site.title }} | {{ site.position }}</title>
+
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ site.description }}">
+  <meta name="keywords" content="{{ site.keywords }}">
+  <meta name="author" content="{{ site.title }}">
+
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; 
+                 script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://www.google-analytics.com; 
+                 style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; 
+                 font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; 
+                 img-src 'self' data: https:; 
+                 connect-src 'self' https://www.google-analytics.com;">
+
+  {% if site.canonical %}
+  <link rel="canonical" href="{{ site.canonical }}" />
+  {% endif %}
+
+  <!-- Language Alternates for SEO -->
+  <link rel="alternate" hreflang="en" href="{{ site.url }}{{ page.url }}" />
+  <link rel="alternate" hreflang="zh-CN" href="{{ site.url }}/zh{{ page.url }}" />
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.url }}" />
+
+  <!-- DNS Prefetch & Preconnect for Performance -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+
+  <!-- Preload Critical Resources -->
+  <link rel="preload" href="/assets/css/custom.css" as="style">
+  <link rel="preload" href="/assets/js/main.js" as="script">
+
+  <!-- RSS Feed -->
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }} RSS Feed"
+    href="{{ '/feed.xml' | absolute_url }}" />
+
+  <!-- Structured Data -->
+  {% include structured-data.html %}
+
+  <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark }}" type="image/png" />
+  <link rel="icon" media="(prefers-color-scheme:light)" href="{{ site.favicon }}" type="image/png" />
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#667eea">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <script src="./assets/js/favicon-switcher.js" type="application/javascript"></script>
+
+  <!-- Google Fonts with optimized loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"
+    media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </noscript>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css"
+    integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  {% if site.font == "Sans Serif" %}
+  <link rel="stylesheet" href="./assets/css/font_sans_serif.css">
+  {% else %}
+  <link rel="stylesheet" href="./assets/css/font.css">
+  {% endif %}
+  {% if site.auto_dark_mode %}
+  <link rel="stylesheet" href="./assets/css/style.css">
+  {% else %}
+  <link rel="stylesheet" href="./assets/css/style-no-dark-mode.css">
+  {% endif %}
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/lazy-load.scss' | relative_url }}">
+
+  <!-- i18n Data -->
+  <script>
+    window.i18nData = {
+      zh: {{ site.data.zh | jsonify }},
+    en: { { site.data.en | jsonify } }
+    };
+  </script>
+</head>
+
+<body>
+
+  {% include nav.html %}
+
+  <div class="wrapper" id="main-wrapper">
+    <header>
+      {% if site.avatar %}
+      <a class="image avatar"><img src="{{ site.avatar }}" alt="avatar" /></a>
+      {% endif %}
+
+      <div class="profile-text">
+        <div class="name">{{ site.title }}</div>
+        <div class="position" data-i18n="profile.position">{{ site.position }}</div>
+        <div class="position" data-i18n="profile.affiliation">{{ site.affiliation }}</div>
+        <div class="email">
+          {{ site.email }}
+        </div>
+      </div>
+
+      <br>
+      <br>
+      <div class="social-icons">
+        {% if site.google_scholar %}
+        <a style="margin: 0 5px 0 0" href="{{ site.google_scholar }}">
+          <i class="ai ai-google-scholar" style="font-size:1.2rem"></i>
+        </a>
+        {% endif %}
+
+        {% if site.links.cv %}
+        <a style="margin: 0 5px 0 0" href="{{ site.links.cv }}">
+          <i class="ai ai-cv" style="font-size:1.3rem;"></i>
+        </a>
+        {% endif %}
+
+        {% if site.links.github %}
+        <a style="margin: 0 5px 0 0" href="{{ site.links.github }}">
+          <i class="fab fa-github"></i>
+        </a>
+        {% endif %}
+
+        {% if site.links.linkedin %}
+        <a style="margin: 0 5px 0 0" href="{{ site.links.linkedin }}">
+          <i class="fab fa-linkedin"></i>
+        </a>
+        {% endif %}
+
+        {% if site.twitter %}
+        <a style="margin: 0 0 0 0" href="{{ site.twitter }}">
+          <i class="fab fa-x-twitter"></i>
+        </a>
+        {% endif %}
+      </div>
+      <br>
+
+    </header>
+
+    <section>
+      <!-- About Section (Content from index.md) -->
+      <div id="about" class="content-section active">
+        {{ content }}
+      </div>
+
+      {% include projects.html %}
+
+      {% include papers.html %}
+
+      {% include ideas.html %}
+
+      {% include social-media.html %}
+
+      <!-- Content Section -->
+      <div id="content" class="content-section">
+        <div class="content-grid">
+          <div class="content-card">
+            <h3>The Future of Reliable AI</h3>
+            <p>Keynote presentation at AI Reliability Summit 2024</p>
+            <a href="#" class="btn" data-i18n="buttons.view_presentation">View Presentation</a>
+          </div>
+          <div class="content-card">
+            <h3>Mitigating Hallucinations</h3>
+            <p>Journal of AI Ethics, Vol. 8, Issue 3</p>
+            <a href="#" class="btn" data-i18n="buttons.read_article">Read Article</a>
+          </div>
+          <div class="content-card">
+            <h3>AI in High-Stakes Environments</h3>
+            <p>Workshop on Trustworthy AI Systems</p>
+            <a href="#" class="btn" data-i18n="buttons.view_workshop">View Workshop</a>
+          </div>
+          <div class="content-card">
+            <h3>From Generation to Reasoning</h3>
+            <p>Interview with AI Research Podcast</p>
+            <a href="#" class="btn" data-i18n="buttons.listen_now">Listen Now</a>
+          </div>
+        </div>
+      </div>
+
+      <br>
+
+      {% include footer.html %}
+
+    </section>
+  </div>
+
+  <!-- Error Handler (load first) -->
+  <script src="{{ '/assets/js/error-handler.js' | relative_url }}"></script>
+
+  <script src="{{ '/assets/js/scale.fix.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/i18n.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/lazy-load.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/sw-register.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/performance-monitor.js' | relative_url }}"></script>
+
+  {% if site.google_analytics %}
+  <script>
+    (function (i, s, o, g, r, a, m) {
+      i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+        (i[r].q = i[r].q || []).push(arguments)
+      }, i[r].l = 1 * new Date(); a = s.createElement(o),
+        m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+    })(window, document, 'script', 'https://www.google-analytics.com/analytics.js', 'ga');
+    ga('create', '{{ site.google_analytics }}', 'auto');
+    ga('send', 'pageview');
+  </script>
+  {% endif %}
+
+</body>
+
+</html>

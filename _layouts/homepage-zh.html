@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <title>{{ site.title }} | {{ site.position }}</title>
+
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="{{ site.description }}">
+    <meta name="keywords" content="{{ site.keywords }}">
+    <meta name="author" content="{{ site.title }}">
+
+    <!-- Content Security Policy -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; 
+                   script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://www.google-analytics.com; 
+                   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; 
+                   font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; 
+                   img-src 'self' data: https:; 
+                   connect-src 'self' https://www.google-analytics.com;">
+
+    {% if site.canonical %}
+    <link rel="canonical" href="{{ site.canonical }}/zh{{ page.url }}" />
+    {% endif %}
+
+    <!-- Language Alternates for SEO -->
+    <link rel="alternate" hreflang="en" href="{{ site.url }}{{ page.url | remove: '/zh' }}" />
+    <link rel="alternate" hreflang="zh-CN" href="{{ site.url }}/zh{{ page.url | remove: '/zh' }}" />
+    <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.url | remove: '/zh' }}" />
+
+    <!-- DNS Prefetch & Preconnect for Performance -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+
+    <!-- Preload Critical Resources -->
+    <link rel="preload" href="/assets/css/custom.css" as="style">
+    <link rel="preload" href="/assets/js/main.js" as="script">
+
+    <!-- RSS Feed -->
+    <link rel="alternate" type="application/rss+xml" title="{{ site.title }} RSS Feed (中文)"
+        href="{{ '/zh/feed.xml' | absolute_url }}" />
+
+    <!-- Structured Data -->
+    {% include structured-data.html %}
+
+    <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark }}" type="image/png" />
+    <link rel="icon" media="(prefers-color-scheme:light)" href="{{ site.favicon }}" type="image/png" />
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <script src="./assets/js/favicon-switcher.js" type="application/javascript"></script>
+
+    <!-- Google Fonts with optimized loading -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+            rel="stylesheet">
+    </noscript>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css"
+        integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+        integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    {% if site.font == "Sans Serif" %}
+    <link rel="stylesheet" href="./assets/css/font_sans_serif.css">
+    {% else %}
+    <link rel="stylesheet" href="./assets/css/font.css">
+    {% endif %}
+    {% if site.auto_dark_mode %}
+    <link rel="stylesheet" href="./assets/css/style.css">
+    {% else %}
+    <link rel="stylesheet" href="./assets/css/style-no-dark-mode.css">
+    {% endif %}
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/zh-custom.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/lazy-load.scss' | relative_url }}">
+
+    <!-- i18n Data -->
+    <script>
+        window.i18nData = {
+            zh: {{ site.data.zh | jsonify }},
+        en: { { site.data.en | jsonify } }
+    };
+        window.currentLang = 'zh';
+    </script>
+</head>
+
+<body>
+
+    {% include nav-zh.html %}
+
+    <div class="wrapper" id="main-wrapper">
+        <header>
+            {% if site.avatar %}
+            <a class="image avatar"><img src="{{ site.avatar }}" alt="avatar" /></a>
+            {% endif %}
+            <h1>{{ site.title }}</h1>
+            <p>{{ site.position }}</p>
+            <p>{{ site.affiliation }}</p>
+            <br>
+            <p>{{ site.email }}</p>
+            <br>
+            <div class="social-icons">
+                {% if site.links.cv %}
+                <a href="{{ site.links.cv }}" target="_blank" title="简历">
+                    <i class="ai ai-cv-square ai-2x"></i>
+                </a>
+                {% endif %}
+                {% if site.links.github %}
+                <a href="{{ site.links.github }}" target="_blank" title="GitHub">
+                    <i class="fab fa-github fa-2x"></i>
+                </a>
+                {% endif %}
+                {% if site.links.linkedin %}
+                <a href="{{ site.links.linkedin }}" target="_blank" title="LinkedIn">
+                    <i class="fab fa-linkedin fa-2x"></i>
+                </a>
+                {% endif %}
+            </div>
+        </header>
+
+        <section>
+            <!-- About Section -->
+            <div id="about" class="content-section active">
+                {{ content }}
+            </div>
+
+            <!-- Projects Section -->
+            <div id="projects" class="content-section">
+                <h2 data-i18n="sections.projects">项目</h2>
+                {% include projects.html %}
+            </div>
+
+            <!-- Working Papers Section -->
+            <div id="working-papers" class="content-section">
+                <h2 data-i18n="sections.working_papers">工作论文</h2>
+                {% include papers.html %}
+            </div>
+
+            <!-- Idea Lab Section -->
+            <div id="idea-lab" class="content-section">
+                <h2 data-i18n="sections.idea_lab">想法实验室</h2>
+                {% include ideas.html %}
+            </div>
+
+            <!-- Social Media Section -->
+            <div id="social" class="content-section">
+                <h2 data-i18n="sections.social">社交媒体</h2>
+                {% include social-media.html %}
+            </div>
+
+            <br>
+
+            {% include footer.html %}
+
+        </section>
+    </div>
+
+    <!-- Error Handler (load first) -->
+    <script src="{{ '/assets/js/error-handler.js' | relative_url }}"></script>
+
+    <script src="{{ '/assets/js/scale.fix.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/i18n.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/lazy-load.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/sw-register.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/performance-monitor.js' | relative_url }}"></script>
+
+    {% if site.google_analytics %}
+    <script>
+        (function (i, s, o, g, r, a, m) {
+            i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+                (i[r].q = i[r].q || []).push(arguments)
+            }, i[r].l = 1 * new Date(); a = s.createElement(o),
+                m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', 'https://www.google-analytics.com/analytics.js', 'ga');
+        ga('create', '{{ site.google_analytics }}', 'auto');
+        ga('send', 'pageview');
+    </script>
+    {% endif %}
+</body>
+
+</html>

@@ -1,0 +1,80 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  
+  <!-- English Homepage -->
+  <url>
+    <loc>{{ site.url }}/</loc>
+    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="{{ site.url }}/zh/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}/"/>
+  </url>
+  
+  <!-- Chinese Homepage -->
+  <url>
+    <loc>{{ site.url }}/zh/</loc>
+    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="{{ site.url }}/zh/"/>
+  </url>
+  
+  <!-- English Blog Index -->
+  <url>
+    <loc>{{ site.url }}/blog/</loc>
+    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="{{ site.url }}/zh/blog/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}/blog/"/>
+  </url>
+  
+  <!-- Chinese Blog Index -->
+  <url>
+    <loc>{{ site.url }}/zh/blog/</loc>
+    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}/blog/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="{{ site.url }}/zh/blog/"/>
+  </url>
+  
+  <!-- English Blog Posts -->
+  {% for post in site.posts %}
+    {% if post.lang == 'en' or post.lang == nil %}
+  <url>
+    <loc>{{ post.url | absolute_url }}</loc>
+    <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    {% if post.zh_url %}
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="{{ site.url }}{{ post.zh_url }}"/>
+    {% endif %}
+    <xhtml:link rel="alternate" hreflang="en" href="{{ post.url | absolute_url }}"/>
+  </url>
+    {% endif %}
+  {% endfor %}
+  
+  <!-- Chinese Blog Posts -->
+  {% for post in site.posts %}
+    {% if post.lang == 'zh' or post.lang == 'zh-CN' %}
+  <url>
+    <loc>{{ post.url | absolute_url }}</loc>
+    <lastmod>{{ post.date | date_to_xmlschema }}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    {% if post.en_url %}
+    <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}{{ post.en_url }}"/>
+    {% endif %}
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="{{ post.url | absolute_url }}"/>
+  </url>
+    {% endif %}
+  {% endfor %}
+  
+</urlset>

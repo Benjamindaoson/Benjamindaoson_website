@@ -1,0 +1,23 @@
+# robots.txt for benjaminrockefeller.github.io
+
+User-agent: *
+Allow: /
+
+# Disallow crawling of admin/draft content
+Disallow: /drafts/
+Disallow: /_site/
+Disallow: /assets/files/
+
+# Disallow search result pages (if implemented)
+Disallow: /search?
+
+# Allow crawling of assets
+Allow: /assets/css/
+Allow: /assets/js/
+Allow: /assets/img/
+
+# Sitemap location
+Sitemap: https://benjaminrockefeller.github.io/sitemap.xml
+
+# Crawl delay (optional, be nice to servers)
+Crawl-delay: 1

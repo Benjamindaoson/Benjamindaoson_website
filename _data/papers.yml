@@ -1,0 +1,23 @@
+- title: Beyond Linear Generation
+  description: "Adaptive Reasoning in Large Language Models: Moving beyond statistical generation to causal-reasoning-driven cognitive systems."
+  status: "In review at NeurIPS 2024"
+  link: "#"
+  button_text: "Read Paper"
+
+- title: SFPL Architecture
+  description: "Structured Feedback Planning Layer: A novel approach to pre-generation reasoning plans for LLMs."
+  status: "Submitted to JMLR"
+  link: "#"
+  button_text: "Read Paper"
+
+- title: CAT Transformer
+  description: "Citation-Aware Transformer: Integrating verifiable sources directly into the reasoning process."
+  status: "Preprint available"
+  link: "#"
+  button_text: "Read Paper"
+
+- title: REFLEXION System
+  description: "Recursive self-feedback and cognitive evaluation for dynamic error correction in LLMs."
+  status: "In preparation"
+  link: "#"
+  button_text: "Read Abstract"
