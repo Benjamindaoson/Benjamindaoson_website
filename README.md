@@ -62,13 +62,7 @@ SFT / 偏好优化 / 强化学习 / Agentic RL
 
 **关注能力：** Deep Agent · Delegation · Tool Use · Text-to-SQL · Evaluation
 
-### 4. [Trajectory-Level Alignment](https://github.com/Benjamindaoson/trajectory-level-alignment)
-
-面向长程推理与多智能体系统的研究型原型，探索**轨迹级目标漂移检测**以及 Continue / Replan / Rollback / Human Override 等运行时纠偏机制。
-
-**关注能力：** Long-Horizon Agent · Reliability · Trajectory Monitoring · Replanning · Alignment
-
-### 5. [AI Agent Engineering Lab](https://github.com/Benjamindaoson/ai-agent-engineering-lab)
+### 4. [AI Agent Engineering Lab](https://github.com/Benjamindaoson/ai-agent-engineering-lab)
 
 系统化的 Agent 工程实验室，覆盖 ReAct、任务执行、工具调用、状态与记忆、Graph Workflow、MCP/A2A、多模态、AgentScope、沙箱与评审等可运行工程实践。
 
